@@ -1,0 +1,66 @@
+.subscription-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #f0f7ff;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.subscription-plans {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.plan-card {
+  background: white;
+  padding: 24px 32px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s ease;
+}
+
+.plan-card:hover {
+  transform: translateY(-10px);
+}
+
+.plan-price {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 12px 0;
+  color: #007acc;
+}
+
+.plan-card ul {
+  text-align: left;
+  margin: 18px 0;
+  padding-left: 18px;
+}
+
+.plan-card li {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #444;
+}
+
+.subscribe-btn {
+  background-color: #007acc;
+  border: none;
+  padding: 12px 28px;
+  font-size: 16px;
+  color: white;
+  border-radius: 9px;
+  cursor: pointer;
+  margin-top: auto;
+}
+
+.subscribe-btn:hover {
+  background-color: #005f99;
+}
