@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/static/css/main.e66ea7d8.css",
+    "main.js": "/static/js/main.c57e63e4.js",
+    "static/js/206.0df2a5df.chunk.js": "/static/js/206.0df2a5df.chunk.js",
+    "static/media/pet-dog.png": "/static/media/pet-dog.cbdbab6511a15582208e.png",
+    "static/media/subbi.png": "/static/media/subbi.83bb51617f241cd1235b.png",
+    "static/media/su.jpg": "/static/media/su.ea42340c456fde9abe90.jpg",
+    "static/media/dog2 img.jpg": "/static/media/dog2 img.7984f843c8025dcc6dcd.jpg",
+    "index.html": "/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.e66ea7d8.css",
+    "static/js/main.c57e63e4.js"
+  ]
+}
