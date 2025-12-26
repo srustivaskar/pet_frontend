@@ -10,7 +10,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f8f9fa;
+  background-color: #f1f5f9;
 }
 
 .app-container {
@@ -22,6 +22,16 @@ body {
 .main-content {
   flex: 1;
   padding-top: 80px; /* Account for fixed navbar */
+}
+
+/* Login page specific main content styling */
+.main-content.login-page-main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 80px); /* Full height minus navbar */
+  padding: 20px;
+  padding-top: 80px;
 }
 
 .loading {
@@ -47,22 +57,24 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
   color: white;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
 }
 
 .btn-secondary {
-  background: #6c757d;
+  background: #64748b;
   color: white;
 }
 
 .btn-secondary:hover {
-  background: #5a6268;
+  background: #475569;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(71, 85, 105, 0.2);
 }
 
 .container {
@@ -79,21 +91,36 @@ body {
   text-align: center;
   margin-bottom: 50px;
   font-size: 2.5rem;
-  color: #2c3e50;
+  color: #1e293b;
+  font-weight: 600;
 }
 
 .card {
   background: white;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   padding: 30px;
   margin-bottom: 20px;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(226, 232, 240, 0.8);
 }
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  border-color: rgba(37, 99, 235, 0.2);
+}
+
+/* Login page full screen container */
+.login-page-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
 }
 
 /* Responsive utilities */

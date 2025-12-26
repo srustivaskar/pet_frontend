@@ -1,5 +1,5 @@
 .footer {
-  background: linear-gradient(135deg, #3007aa 0%, #a686c7 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
   color: #fff;
   padding: 3rem 0 1rem;
   margin-top: auto;
@@ -15,9 +15,10 @@
 }
 
 .footer-section h3 {
-  color: #3498db;
+  color: #ffffff;
   margin-bottom: 1rem;
   font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .footer-section ul {
@@ -29,13 +30,14 @@
 }
 
 .footer-section a {
-  color: #bdc3c7;
+  color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .footer-section a:hover {
-  color: #3498db;
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .social-icons {
@@ -49,6 +51,6 @@
   text-align: center;
   margin-top: 2rem;
   padding-top: 2rem;
-  border-top: 1px solid #34495e;
-  color: #95a5a6;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.7);
 }

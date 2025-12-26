@@ -3,12 +3,16 @@ import { useNavigate } from 'react-router-dom';
 import './Service.css';
 
 const services = [
-  { name: 'Pet Walking', description: 'Daily or weekly exercise for your pet.' },
-  { name: 'Pet Grooming', description: 'Bathing, hair trimming, nail clipping.' },
-  { name: 'Veterinary Checkup', description: 'Routine health assessments.' },
-  { name: 'Pet Training', description: 'Obedience and behavioral training.' },
-  { name: 'Pet Sitting', description: 'In-home pet care while you are away.' },
-  { name: 'Pet Photography', description: 'Professional photo sessions for your pet.' }
+  { name: 'Pet Grooming', price: 800, description: 'Bathing, hair trimming, nail clipping' },
+  { name: 'Veterinary Checkup', price: 950, description: 'Routine health assessments' },
+  { name: 'Pet Training', price: 700, description: 'Obedience and behavioral training' },
+  { name: 'Pet Sitting', price: 600, description: 'In-home pet care while you are away' },
+  { name: 'Pet Photography', price: 900, description: 'Professional photo sessions for your pet' },
+  { name: 'Pet Walking', price: 400, description: 'Daily walks and exercise for your pet' },
+  { name: 'Dental Cleaning', price: 850, description: 'Professional dental cleaning and checkup' },
+  { name: 'Pet Spa Treatment', price: 750, description: 'Relaxing spa treatments and massages' },
+  { name: 'Vaccination Service', price: 500, description: 'Complete vaccination packages' },
+  { name: 'Emergency Care', price: 950, description: '24/7 emergency medical services' }
 ];
 
 const Service = () => {

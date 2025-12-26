@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import './AddPet.css';
 
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+
 const AddPet = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -39,7 +41,7 @@ const AddPet = () => {
         return;
       }
 
-      const response = await axios.post('http://localhost:4000/api/pets', formData, {
+      const response = await axios.post(`${API_BASE_URL}/pets`, formData, {
         headers: { Authorization: `Bearer ${token}` }
       });
 

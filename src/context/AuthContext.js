@@ -1,6 +1,8 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import axios from 'axios';
 
+const API_BASE = (import.meta && import.meta.env && import.meta.env.VITE_BACKEND_URL) || 'http://localhost:5001/api';
+
 const AuthContext = createContext();
 
 export const useAuth = () => {
@@ -26,47 +28,80 @@ export const AuthProvider = ({ children }) => {
     }
   }, [token]);
 
+  const setAuthenticatedSession = (authUser, authToken) => {
+    setUser(authUser);
+    setIsAuthenticated(true);
+    setToken(authToken);
+    if (authToken) {
+      axios.defaults.headers.common['Authorization'] = `Bearer ${authToken}`;
+    }
+  };
+
   // Check if user is authenticated on initial load
   useEffect(() => {
     const verifyAuth = async () => {
-      const token = localStorage.getItem('token');
-      if (token) {
+      const tokenFromStorage = localStorage.getItem('token');
+      const adminToken = localStorage.getItem('adminToken');
+
+      // If we have a normal token, verify with backend
+      if (tokenFromStorage) {
         try {
-          const response = await axios.get('http://localhost:5000/api/auth/me');
-          setUser(response.data.user);
-          setIsAuthenticated(true);
+          const response = await axios.get(`${API_BASE}/auth/me`, {
+            headers: {
+              'Authorization': `Bearer ${tokenFromStorage}`
+            },
+            timeout: 5000 // 5 second timeout
+          });
+          setAuthenticatedSession(response.data.user, tokenFromStorage);
+          setLoading(false);
+          return;
         } catch (error) {
           console.error('Auth verification failed:', error);
           logout();
         }
       }
+
+      // Fallback: allow adminToken-only sessions (set by AdminLogin)
+      if (!tokenFromStorage && adminToken) {
+        const adminUserStr = localStorage.getItem('adminUser') || localStorage.getItem('user');
+        const adminUser = adminUserStr ? JSON.parse(adminUserStr) : { role: 'admin', email: 'admin' };
+        setAuthenticatedSession(adminUser, adminToken);
+        setLoading(false);
+        return;
+      }
+
       setLoading(false);
     };
 
+    // Add timeout to prevent infinite loading
+    const timeoutId = setTimeout(() => {
+      if (loading) {
+        console.log('Auth verification timed out, proceeding without auth');
+        setLoading(false);
+      }
+    }, 5000);
+
     verifyAuth();
-  }, []);
+    return () => clearTimeout(timeoutId);
+  }, [loading]);
 
   const login = async (username, password) => {
     try {
-      // Hardcoded admin user for testing
-      if (username === 'admin' && password === 'admin123') {
-        const user = { id: 1, username: 'admin', role: 'admin' };
-        localStorage.setItem('user', JSON.stringify(user));
-        setUser(user);
-        setIsAuthenticated(true);
-        return { success: true, user };
-      }
+      // Send login request to MongoDB backend
+      const response = await axios.post(`${API_BASE}/auth/login`, {
+        username,
+        password
+      });
       
-      // Check local storage for existing users
-      const users = JSON.parse(localStorage.getItem('users') || '[]');
-      const user = users.find(u => u.username === username && u.password === password);
+      // Store token and user data
+      const { token, user } = response.data;
+      localStorage.setItem('token', token);
+      localStorage.setItem('user', JSON.stringify(user));
+      setToken(token);
+      setUser(user);
+      setIsAuthenticated(true);
       
-      if (user) {
-        localStorage.setItem('user', JSON.stringify(user));
-        setUser(user);
-        setIsAuthenticated(true);
-        return { success: true, user };
-      }
+      return { success: true, message: 'Login successful', user };
     } catch (error) {
       console.error('Login error:', error);
       const message = error.response?.data?.message || 'Login failed. Please try again.';
@@ -75,36 +110,32 @@ export const AuthProvider = ({ children }) => {
   };
   const signup = async (userData) => {
     try {
-      // Get existing users from local storage
-      const users = JSON.parse(localStorage.getItem('users') || '[]');
-      
-      // Check if username already exists
-      if (users.some(u => u.username === userData.username)) {
-        return { success: false, message: 'Username already exists' };
-      }
-      
-      // Create new user
-      const newUser = {
-        id: Date.now(),
+      // Send signup request to MongoDB backend
+      const response = await axios.post(`${API_BASE}/auth/register`, {
         username: userData.username,
         email: userData.email,
-        password: userData.password, // In a real app, you should hash this
+        password: userData.password,
         role: 'user'
-      };
+      });
       
-      // Save to local storage
-      users.push(newUser);
-      localStorage.setItem('users', JSON.stringify(users));
-      
-      // Don't log in automatically, just return success
-      // The Login component will handle the redirect to sign-in
       return { 
         success: true, 
         message: 'Account created successfully! Please sign in.',
-        user: newUser 
+        user: response.data.user 
       };
     } catch (error) {
       console.error('Signup error:', error);
+      
+      // Handle different types of errors
+      if (error.response?.data?.message) {
+        return { success: false, message: error.response.data.message };
+      }
+      
+      // Check for duplicate user error (MongoDB duplicate key error)
+      if (error.response?.status === 400 || error.response?.status === 409) {
+        return { success: false, message: 'Username or email already exists' };
+      }
+      
       const message = error.response?.data?.message || 'Signup failed. Please try again.';
       return { success: false, message };
     }
@@ -129,7 +160,8 @@ export const AuthProvider = ({ children }) => {
         login,
         signup,
         logout,
-        setUser
+        setUser,
+        setAuthenticatedSession
       }}
     >
       {!loading && children}

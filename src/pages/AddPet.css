@@ -3,17 +3,22 @@
   margin: 50px auto;
   padding: 30px;
   background: #ffffff;
-  border-radius: 15px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border: 1px solid #e2e8f0;
 }
 
 .add-pet-title {
   text-align: center;
-  color: #2c3e50;
+  color: #0f172a;
   margin-bottom: 30px;
   font-size: 2rem;
   font-weight: 600;
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .add-pet-form {
@@ -25,7 +30,7 @@
 .add-pet-form label {
   display: flex;
   flex-direction: column;
-  color: #34495e;
+  color: #475569;
   font-weight: 500;
   margin-bottom: 5px;
 }
@@ -34,20 +39,21 @@
 .add-pet-form select,
 .add-pet-form textarea {
   padding: 12px 15px;
-  border: 2px solid #e1e8ed;
+  border: 2px solid #e2e8f0;
   border-radius: 8px;
   font-size: 1rem;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  background-color: #fafbfc;
+  background-color: #f8fafc;
 }
 
 .add-pet-form input:focus,
 .add-pet-form select:focus,
 .add-pet-form textarea:focus {
   outline: none;
-  border-color: #3498db;
-  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
   background-color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .add-pet-form textarea {
@@ -57,7 +63,7 @@
 }
 
 .add-pet-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
   color: white;
   border: none;
   padding: 15px 20px;
@@ -65,13 +71,13 @@
   font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   margin-top: 10px;
 }
 
 .add-pet-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
 }
 
 .add-pet-btn:disabled {

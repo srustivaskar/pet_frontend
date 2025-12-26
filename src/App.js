@@ -10,26 +10,66 @@ import BookNow from './pages/BookNow';
 import Login from './pages/Login';
 import BookList from './pages/BookList';
 import BookDetail from './pages/BookDetail';
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+// Admin imports
+import AdminLogin from './admin/pages/AdminLogin';
+import AdminDashboard from './admin/pages/AdminDashboard';
+import UserManagement from './admin/pages/UserManagement';
+import ServiceManagement from './admin/pages/ServiceManagement';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AuthProvider, useAuth } from './context/AuthContext';
 
 const AppContent = () => {
-  const { isAuthenticated, loading } = useAuth();
+  const { isAuthenticated } = useAuth();
+  const location = useLocation();
 
-  if (loading) {
-    return <div className="loading">Loading...</div>;
-  }
+  // Temporarily bypass loading to debug
+  // if (loading) {
+  //   return <div className="loading">Loading...</div>;
+  // }
+
+  const isLoginPage = location.pathname === '/login' || location.pathname === '/admin/login';
 
   return (
     <div className="app-container">
       <Navigation />
-      <main className="main-content">
+      <main className={`main-content ${isLoginPage ? 'login-page-main' : ''}`}>
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/books" element={<BookList />} />
           <Route path="/books/:id" element={<BookDetail />} />
+
+          {/* Admin Routes */}
+          {isAuthenticated && (
+            <>
+              <Route
+                path="/admin/dashboard"
+                element={
+                  <ProtectedRoute>
+                    <AdminDashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin/users"
+                element={
+                  <ProtectedRoute>
+                    <UserManagement />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin/services"
+                element={
+                  <ProtectedRoute>
+                    <ServiceManagement />
+                  </ProtectedRoute>
+                }
+              />
+            </>
+          )}
 
           {/* Protected Routes - only visible after login */}
           {isAuthenticated && (

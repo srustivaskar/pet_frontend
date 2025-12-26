@@ -1,12 +1,12 @@
 .home-container {
   min-height: 100vh;
-  background-color: #f8f9fa;
+  background-color: #f1f5f9;
 }
 
 /* Hero Section */
 .hero-section {
-  background: linear-gradient(white);
-  color: rgb(239, 224, 224);
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  color: #1e293b;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -23,14 +23,19 @@
 
 .hero-title {
   font-size: 3.5rem;
-  color: black;
+  color: #0f172a;
   margin-bottom: 1rem;
   line-height: 1.2;
+  font-weight: 700;
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .hero-subtitle {
   font-size: 1.3rem;
-  color: black;
+  color: #475569;
   margin-bottom: 2rem;
   line-height: 1.6;
 }
@@ -56,7 +61,7 @@
 /* Services Preview */
 .services-preview {
   padding: 80px 0;
-  background-color: rgb(242, 234, 234);
+  background-color: #e2e8f0;
 }
 
 .services-grid {
@@ -67,18 +72,19 @@
 }
 
 .service-card {
-  background: #f8f9fa;
-  border-radius: 15px;
+  background: #ffffff;
+  border-radius: 16px;
   padding: 2rem;
   text-align: center;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   border: 2px solid transparent;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 .service-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  border-color: #667eea;
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.15);
+  border-color: #2563eb;
 }
 
 .service-icon {
@@ -87,30 +93,35 @@
 }
 
 .service-card h3 {
-  color: #2c3e50;
+  color: #1e293b;
   margin-bottom: 1rem;
+  font-weight: 600;
 }
 
 .service-card p {
-  color: #7f8c8d;
+  color: #64748b;
   margin-bottom: 1.5rem;
   line-height: 1.5;
 }
 
 /* CTA Section */
 .cta-section {
-  background: linear-gradient(135deg, #3007aa 0%, #a686c7 100%);
-  color:white;
+  background: #ffffff;
+  color:black;
   padding: 80px 0;
   text-align: center;
+  position: relative;
+  overflow: hidden;
 }
 
 .cta-section h2 {
+  color: black;
   font-size: 2.5rem;
   margin-bottom: 1rem;
 }
 
 .cta-section p {
+  color: black;
   font-size: 1.2rem;
   margin-bottom: 2rem;
   opacity: 0.9;
@@ -118,22 +129,23 @@
 
 /* Button Styles */
 .btn-outline {
-  background: transparent;
-  color: #a6adcb;
-  border: 2px solid #667eea;
-  padding: 10px 20px;
-  border-radius: 6px;
+  background: blue;
+  color: #2563eb;
+  border: 2px solid #2563eb;
+  padding: 12px 24px;
+  border-radius: 8px;
   text-decoration: none;
   display: inline-block;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 600;
   transition: all 0.3s ease;
 }
 
 .btn-outline:hover {
-  background: #667eea;
-  color: black;
+  background: #2563eb;
+  color: white;
   transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
 }
 
 /* Responsive Design */

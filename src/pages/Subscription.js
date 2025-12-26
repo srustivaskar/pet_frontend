@@ -5,7 +5,7 @@ import './Subscription.css';
 const plans = [
   {
     name: 'Basic',
-    price: '$19.99/month',
+    price: '2500/month',
     features: [
       'Monthly pet health tips newsletter',
       '1 pet walking session per week',
@@ -15,7 +15,7 @@ const plans = [
   },
   {
     name: 'Premium',
-    price: '$49.99/month',
+    price: '4500/month',
     features: [
       'Weekly pet walking sessions',
       '2 grooming sessions per month',
@@ -26,7 +26,7 @@ const plans = [
   },
   {
     name: 'Elite',
-    price: '$89.99/month',
+    price: '5500/month',
     features: [
       'Unlimited pet walking & daycare services',
       'Weekly grooming sessions',

@@ -2,9 +2,11 @@
   max-width: 900px;
   margin: 40px auto;
   padding: 30px;
-  background: #f0f7ff;
-  border-radius: 12px;
+  background: #f8fafc;
+  border-radius: 16px;
   text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
 }
 
 .subscription-plans {
@@ -18,24 +20,26 @@
 .plan-card {
   background: white;
   padding: 24px 32px;
-  border-radius: 14px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
   width: 260px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: transform 0.25s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e2e8f0;
 }
 
 .plan-card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
 .plan-price {
   font-size: 28px;
   font-weight: bold;
   margin: 12px 0;
-  color: #007acc;
+  color: #2563eb;
 }
 
 .plan-card ul {
@@ -47,20 +51,22 @@
 .plan-card li {
   margin-bottom: 10px;
   font-size: 15px;
-  color: #444;
+  color: #475569;
 }
 
 .subscribe-btn {
-  background-color: #007acc;
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
   border: none;
   padding: 12px 28px;
   font-size: 16px;
   color: white;
-  border-radius: 9px;
+  border-radius: 8px;
   cursor: pointer;
   margin-top: auto;
+  transition: all 0.3s ease;
 }
 
 .subscribe-btn:hover {
-  background-color: #005f99;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
 }

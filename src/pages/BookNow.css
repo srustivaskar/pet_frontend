@@ -1,15 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --primary: #4f46e5;
-  --primary-light: #818cf8;
+  --primary: #2563eb;
+  --primary-light: #3b82f6;
   --secondary: #10b981;
   --danger: #ef4444;
-  --text: #1f2937;
-  --text-light: #6b7280;
-  --bg: #f9fafb;
+  --text: #0f172a;
+  --text-light: #475569;
+  --bg: #f1f5f9;
   --card-bg: #ffffff;
-  --border: #e5e7eb;
+  --border: #e2e8f0;
   --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -54,6 +54,7 @@ body {
   background: linear-gradient(90deg, var(--primary), var(--primary-light));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
   display: inline-block;
   width: 100%;
 }
@@ -207,7 +208,7 @@ body {
 .book-form select:focus,
 .book-form textarea:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
   transform: translateY(-1px);
 }
 
@@ -237,8 +238,8 @@ input:focus ~ .focus-border {
 .book-form input:focus,
 .book-form select:focus,
 .book-form textarea:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
   transform: translateY(-1px);
 }
 
@@ -261,7 +262,7 @@ input:focus ~ .focus-border {
   cursor: pointer;
   transition: var(--transition);
   margin-top: 0.5rem;
-  box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   position: relative;
@@ -274,16 +275,16 @@ input:focus ~ .focus-border {
 
 .booknow-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
 }
 
 .booknow-btn:active {
   transform: translateY(0);
-  box-shadow: 0 2px 4px -1px rgba(79, 70, 229, 0.2);
+  box-shadow: 0 2px 4px -1px rgba(37, 99, 235, 0.2);
 }
 
 .booknow-btn:disabled {
-  background: #d1d5db;
+  background: #cbd5e1;
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
@@ -309,23 +310,6 @@ input:focus ~ .focus-border {
   transition: 0s;
 }
 
-.booknow-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 8px -1px rgba(59, 130, 246, 0.3);
-}
-
-.booknow-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 4px -1px rgba(59, 130, 246, 0.2);
-}
-
-.booknow-btn:disabled {
-  background: #cbd5e0;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-  opacity: 0.8;
-}
 
 /* Loading Animation */
 @keyframes spin {

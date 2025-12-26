@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import './PetProfile.css';
 
 // ✅ Importing local images correctly
@@ -11,6 +11,20 @@ import pet5 from "../components/images/cat2 img.jpg";
 
 const PetProfile = () => {
   const [filter, setFilter] = useState('all');
+  const navigate = useNavigate();
+
+  const handleBookNow = (pet) => {
+    navigate('/booknow', { 
+      state: { 
+        selectedPet: {
+          name: pet.name,
+          type: pet.type,
+          breed: pet.breed,
+          age: pet.age
+        }
+      } 
+    });
+  };
 
   // ✅ Pet data with imported images
   const pets = [
@@ -106,7 +120,7 @@ const PetProfile = () => {
               <p><strong>Breed:</strong> {pet.breed}</p>
               <p><strong>Age:</strong> {pet.age}</p>
               <p>{pet.description}</p>
-              <Link to="/booknow" className="btn">Book Now</Link>
+              <button onClick={() => handleBookNow(pet)} className="btn">Book Now</button>
             </div>
           </div>
         ))}

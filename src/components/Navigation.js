@@ -8,70 +8,48 @@ const Navigation = () => {
   const location = useLocation();
   const { isAuthenticated, user, logout } = useAuth();
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const isActive = (path) => {
-    return location.pathname === path ? 'active' : '';
-  };
-
-  const handleLogout = () => {
-    logout();
-  };
+  const isActive = (path) => location.pathname === path ? "ps-active" : "";
 
   return (
-    <nav className="navbar">
-      <div className="nav-container">
-        <Link to="/" className="nav-logo">
-          <span className="logo-text">PetService</span>
-          <span className="logo-icon">🐾</span>
+    <nav className="ps-navbar">
+      <div className="ps-container">
+
+        {/* Logo */}
+        <Link to="/" className="ps-logo">
+          <span className="ps-logo-text">PetService</span>
+          <span className="ps-logo-icon">🐾</span>
         </Link>
 
-        <div className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
-          {/* Public Links */}
-          <Link to="/" className={`nav-link ${isActive('/')}`}>
-            Home
-          </Link>
+        {/* Menu */}
+        <div className={`ps-menu ${isMenuOpen ? "ps-menu-open" : ""}`}>
+          <Link to="/" className={`ps-link ${isActive('/')}`}>Home</Link>
 
-          {/* Show login when not authenticated */}
           {!isAuthenticated && (
-            <Link to="/login" className={`nav-link ${isActive('/login')}`}>
-              Login
-            </Link>
+            <Link to="/login" className={`ps-link ${isActive('/login')}`}>Login</Link>
           )}
 
-          {/* Show these links only when logged in */}
           {isAuthenticated && (
             <>
-              <Link to="/service" className={`nav-link ${isActive('/service')}`}>
-                Services
-              </Link>
-              <Link to="/petprofile" className={`nav-link ${isActive('/petprofile')}`}>
-                Pets
-              </Link>
-              <Link to="/subscription" className={`nav-link ${isActive('/subscription')}`}>
-                Pricing
-              </Link>
-              <Link to="/booknow" className={`nav-link ${isActive('/booknow')}`}>
-                Book Now
-              </Link>
-              <div className="nav-auth">
-                <span className="nav-user">Welcome, {user?.username}!</span>
-                <button onClick={handleLogout} className="nav-link logout-btn">
-                  Logout
-                </button>
+              <Link to="/service" className={`ps-link ${isActive('/service')}`}>Services</Link>
+              <Link to="/petprofile" className={`ps-link ${isActive('/petprofile')}`}>Pets</Link>
+              <Link to="/subscription" className={`ps-link ${isActive('/subscription')}`}>Pricing</Link>
+              <Link to="/booknow" className={`ps-link ${isActive('/booknow')}`}>Book Now</Link>
+
+              <div className="ps-auth">
+                <span className="ps-user">Welcome, {user?.username}</span>
+                <button onClick={logout} className="ps-logout-btn">Logout</button>
               </div>
             </>
           )}
         </div>
 
-        {/* Mobile menu toggle */}
-        <div className="nav-toggle" onClick={toggleMenu}>
-          <span className="bar"></span>
-          <span className="bar"></span>
-          <span className="bar"></span>
+        {/* Mobile toggle */}
+        <div className="ps-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <span className="ps-bar"></span>
+          <span className="ps-bar"></span>
+          <span className="ps-bar"></span>
         </div>
+
       </div>
     </nav>
   );

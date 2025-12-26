@@ -2,9 +2,10 @@
   max-width: 900px;
   margin: 40px auto;
   padding: 32px;
-  background: #fff6e7;
-  border-radius: 14px;
-  box-shadow: 0 2px 12px #fec89a88;
+  background: #f8fafc;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
 }
 
 .service-list {
@@ -17,14 +18,15 @@
 
 .service-box {
   flex: 1 1 220px;
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px #ffcba493;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
   padding: 28px 22px;
   text-align: center;
   min-width: 220px;
   margin-bottom: 20px; /* stacks on small screens */
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
+  border: 1px solid #e2e8f0;
 }
 
 .service-box.clickable {
@@ -32,15 +34,17 @@
 }
 
 .service-box.clickable:hover {
-  box-shadow: 0 4px 14px #ffb36bcc;
-  transform: translateY(-2px);
-  background: #fff9f0;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.15);
+  transform: translateY(-4px);
+  background: #ffffff;
+  border-color: #2563eb;
 }
 .service-box h3 {
   margin-bottom: 12px;
-  color: #ff9100;
+  color: #2563eb;
+  font-weight: 600;
 }
 .service-box p {
-  color: #555;
+  color: #475569;
   font-size: 16px;
 }

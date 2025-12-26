@@ -3,6 +3,8 @@ import axios from 'axios';
 import { useLocation } from 'react-router-dom';
 import './BookNow.css';
 
+const API_BASE_URL = (import.meta && import.meta.env && import.meta.env.VITE_BACKEND_URL) || 'http://localhost:5001/api';
+
 const BookNow = () => {
   const [serviceId, setServiceId] = useState('');
   const [petName, setPetName] = useState('');
@@ -12,7 +14,8 @@ const BookNow = () => {
   const [petWeight, setPetWeight] = useState('');
   const [ownerName, setOwnerName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
-  const [bookingDate, setBookingDate] = useState('');
+    const [bookingFromDate, setBookingFromDate] = useState('');
+  const [bookingToDate, setBookingToDate] = useState('');
   const [specialRequests, setSpecialRequests] = useState('');
   const [notes, setNotes] = useState('');
   const [services, setServices] = useState([]);
@@ -52,8 +55,8 @@ const BookNow = () => {
     setServicesLoading(true);
     try {
       const token = localStorage.getItem('token');
-      const response = await axios.get('http://localhost:4000/api/services', {
-        headers: { Authorization: `Bearer ${token}` }
+      const response = await axios.get(`${API_BASE_URL}/services`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined
       });
       console.log('Services fetched:', response.data);
       setServices(response.data.data || []);
@@ -61,12 +64,16 @@ const BookNow = () => {
       console.error('Error fetching services:', error);
       // If services fail to load, use hardcoded services matching Service.js
       const fallbackServices = [
-        { _id: '1', name: 'Pet Grooming', price: 50, description: 'Bathing, hair trimming, nail clipping.' },
-        { _id: '2', name: 'Veterinary Checkup', price: 75, description: 'Routine health assessments.' },
-        { _id: '3', name: 'Pet Training', price: 60, description: 'Obedience and behavioral training.' },
-        { _id: '4', name: 'Pet Sitting', price: 40, description: 'In-home pet care while you are away.' },
-        { _id: '5', name: 'Pet Photography', price: 100, description: 'Professional photo sessions for your pet.' },
-        { _id: '6', name: 'Pet Walking', price: 25, description: 'Daily walks and exercise for your pet.' }
+        { _id: '1', name: 'Pet Grooming', price: 800, description: 'Bathing, hair trimming, nail clipping' },
+        { _id: '2', name: 'Veterinary Checkup', price: 950, description: 'Routine health assessments' },
+        { _id: '3', name: 'Pet Training', price: 700, description: 'Obedience and behavioral training' },
+        { _id: '4', name: 'Pet Sitting', price: 600, description: 'In-home pet care while you are away' },
+        { _id: '5', name: 'Pet Photography', price: 900, description: 'Professional photo sessions for your pet' },
+        { _id: '6', name: 'Pet Walking', price: 400, description: 'Daily walks and exercise for your pet' },
+        { _id: '7', name: 'Dental Cleaning', price: 850, description: 'Professional dental cleaning and checkup' },
+        { _id: '8', name: 'Pet Spa Treatment', price: 750, description: 'Relaxing spa treatments and massages' },
+        { _id: '9', name: 'Vaccination Service', price: 500, description: 'Complete vaccination packages' },
+        { _id: '10', name: 'Emergency Care', price: 950, description: '24/7 emergency medical services' }
       ];
       console.log('Using fallback services:', fallbackServices);
       setServices(fallbackServices);
@@ -88,7 +95,8 @@ const BookNow = () => {
       { field: petAge, name: 'Pet Age' },
       { field: ownerName, name: 'Your Name' },
       { field: phoneNumber, name: 'Phone Number' },
-      { field: bookingDate, name: 'Booking Date' }
+      { field: bookingFromDate, name: 'From Date' },
+      { field: bookingToDate, name: 'To Date' }
     ];
 
     const missingField = requiredFields.find(field => !field.field);
@@ -106,37 +114,65 @@ const BookNow = () => {
       return;
     }
 
+    // Date range validation
+    if (new Date(bookingFromDate) > new Date(bookingToDate)) {
+      setError('From date cannot be after to date.');
+      setLoading(false);
+      return;
+    }
+
     try {
-      // Prepare booking data with all pet information
-      const bookingData = {
-        serviceId,
-        pet: {
-          name: petName,
-          type: petType,
-          breed: petBreed,
-          age: petAge,
-          weight: petWeight
-        },
-        owner: {
-          name: ownerName,
-          phone: phoneNumber
-        },
-        bookingDate: new Date(bookingDate).toISOString(),
-        specialRequests: specialRequests?.trim(),
-        notes: notes?.trim()
+      const token = localStorage.getItem('token');
+      if (!token) {
+        setError('Please login to book a service');
+        setLoading(false);
+        return;
+      }
+
+      // 1) Create a Pet profile (required by backend booking API)
+      const petPayload = {
+        name: petName,
+        breed: petBreed || 'Other',
+        age: petAge,
+        weight: petWeight,
+        gender: 'unknown',
+        species: petType,
+        specialInstructions: specialRequests?.trim()
       };
 
-      console.log('Booking submitted:', bookingData);
-      
-      // Show success message with booking details
+      const createdPet = await axios.post(`${API_BASE_URL}/pets`, petPayload, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+
+      const petId = createdPet?.data?.data?._id;
+      if (!petId) {
+        throw new Error('Pet creation failed (no pet id returned)');
+      }
+
+      // 2) Create Booking
+      const bookingNotes = [
+        notes?.trim(),
+        ownerName ? `Owner name: ${ownerName}` : '',
+        phoneNumber ? `Phone: ${phoneNumber}` : '',
+        bookingToDate ? `To: ${new Date(bookingToDate).toISOString()}` : ''
+      ].filter(Boolean).join('\n');
+
+      const bookingPayload = {
+        serviceId,
+        petId,
+        bookingDate: new Date(bookingFromDate).toISOString(),
+        specialRequests: specialRequests?.trim(),
+        notes: bookingNotes
+      };
+
+      const createdBooking = await axios.post(`${API_BASE_URL}/bookings`, bookingPayload, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+
       const serviceName = services.find(s => s._id === serviceId)?.name || 'Selected Service';
-      alert(`🎉 Booking request submitted successfully!
+      const createdAt = createdBooking?.data?.data?.bookingDate || bookingPayload.bookingDate;
 
-Pet: ${petName}
-Service: ${serviceName}
-Date: ${new Date(bookingDate).toLocaleString()}
-
-We'll contact you at ${phoneNumber} to confirm your booking.`);
+      alert(`Booking created successfully!\n\nPet: ${petName}\nService: ${serviceName}\nDate: ${new Date(createdAt).toLocaleString()}`);
 
       // Reset form
       setServiceId('');
@@ -147,12 +183,14 @@ We'll contact you at ${phoneNumber} to confirm your booking.`);
       setPetWeight('');
       setOwnerName('');
       setPhoneNumber('');
-      setBookingDate('');
+      setBookingFromDate('');
+      setBookingToDate('');
       setSpecialRequests('');
       setNotes('');
     } catch (error) {
-      console.error('Booking failed:', error);
-      setError('❌ Booking failed. Please try again.');
+      console.error('Booking failed:', error.response?.data || error.message);
+      const msg = error.response?.data?.message || error.message || 'Booking failed. Please try again.';
+      setError(`❌ ${msg}`);
     } finally {
       setLoading(false);
     }
@@ -327,18 +365,34 @@ We'll contact you at ${phoneNumber} to confirm your booking.`);
         <div className="form-section">
           <h3>Booking Details</h3>
           
-          <div className="form-group">
-            <label>
-              Preferred Date & Time:
-              <input
-                value={bookingDate}
-                onChange={(e) => setBookingDate(e.target.value)}
-                type="datetime-local"
-                min={new Date().toISOString().slice(0, 16)}
-                required
-                disabled={loading}
-              />
-            </label>
+          <div className="form-row">
+            <div className="form-group">
+              <label>
+                From Date:
+                <input
+                  value={bookingFromDate}
+                  onChange={(e) => setBookingFromDate(e.target.value)}
+                  type="datetime-local"
+                  min={new Date().toISOString().slice(0, 16)}
+                  required
+                  disabled={loading}
+                />
+              </label>
+            </div>
+
+            <div className="form-group">
+              <label>
+                To Date:
+                <input
+                  value={bookingToDate}
+                  onChange={(e) => setBookingToDate(e.target.value)}
+                  type="datetime-local"
+                  min={new Date().toISOString().slice(0, 16)}
+                  required
+                  disabled={loading}
+                />
+              </label>
+            </div>
           </div>
 
           <div className="form-group">
@@ -354,18 +408,7 @@ We'll contact you at ${phoneNumber} to confirm your booking.`);
             </label>
           </div>
 
-          <div className="form-group">
-            <label>
-              Additional Notes:
-              <textarea
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="Any additional information we should know..."
-                disabled={loading}
-                rows="2"
-              />
-            </label>
-          </div>
+          
         </div>
 
         <button type="submit" className="booknow-btn" disabled={loading}>
